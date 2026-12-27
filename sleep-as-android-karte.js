@@ -18,7 +18,7 @@
  *
  * Alles wird in der Karte berechnet; die Werte verlassen Home Assistant nur, wenn du sie teilst oder Claude fragst.
  */
-const SAA_VERSION = "1.3.0";
+const SAA_VERSION = "1.3.1";
 const SAA_HERKUNFT = "peBs Sleep as Android";
 
 const SAA_MIN = 6e4;
@@ -1572,6 +1572,10 @@ class PebsLeeren {
     const an = (art, f) => wurzel.addEventListener(art, f, true);
     an("pointerdown", (e) => this.runter(e));
     an("mousedown", (e) => {
+      // Ohne frisches pointerdown hier prüfen: Am Handy schluckt der Griff zum Vergrößern niedriger Textfelder (unten rechts,
+      // für Finger größer) die Berührung, nur mousedown und click kommen an (seit 28.12.2026).
+      const t = this.treffer;
+      if (!t || t.el !== e.target || Date.now() - t.zeit > 2500) this.runter(e);
       if (this.treffer && this.treffer.el === e.target) e.preventDefault(); // Fokus und Einfügemarke bleiben, wo sie sind
     });
     an("click", (e) => this.klick(e));
