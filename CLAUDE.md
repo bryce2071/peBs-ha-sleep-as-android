@@ -9,6 +9,18 @@
 - Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
 - In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs-sleep-as-android-ha/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach die App bzw. den Browser neu laden.
 
+## Zusammenspiel in Home Assistant (eingerichtet 07.12.2026)
+
+- Integration „Sleep as Android“ (Webhook über Nabu Casa; Adresse in der App unter Einstellungen → Dienste →
+  Automatisierung → Webhooks). Die Karte liest deren Entitäten.
+- Schalter `input_boolean.schlaf_signal_sleep_as_android` („Schlaf-Signal Sleep as Android“), gesetzt von der Automation
+  „Schlaf-Signal aus Sleep as Android“ (`automation.schlaf_signal_aus_sleep_as_android`): an bei Tracking `started`/`resumed`,
+  aus bei `stopped` und beim Wecker-Ende `alert_dismiss` (seit 10.12.2026), Sicherheits-Aus um 13 Uhr (die App wiederholt
+  verlorene Webhooks nicht). Das Tracking startet der Nutzer seit 10.12.2026 von Hand.
+- Der Schalter ist seit 08.12.2026 das Schlaf-Signal der peBs Diabetes-Live-Auswertung (Repo
+  peBs-diabetes-live-auswertung, CLAUDE.md „Schlaf-Signal und feste Nächte“). Wer Auslöser oder Namen ändert, prüft auch
+  dort und die zugeklappte Erklärung im Dashboard „Gesundheit“ (Tab „Verlauf“ → Status).
+
 ## Tests und Daten
 
 - `node tests/karte_test.js` prüft die Auswertung ohne Browser; die Action „Prüfen“ führt sie bei jedem Push aus.
