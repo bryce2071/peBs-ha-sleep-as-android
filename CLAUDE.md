@@ -50,7 +50,7 @@
 - Regel für alle peBs-Karten (Wunsch des Nutzers vom 8.12.2026): in jedem Eingabe- und Suchfeld ein ✕ zum Löschen des
   Eingetippten. `PebsLeeren` in `sleep-as-android-karte.js` steht vor „Markieren und kopieren“ und ist in allen
   peBs-Karten mit Eingabefeldern gleich – Änderungen in allen Karten mitziehen; für neue Karten unverändert aus einer
-  bestehenden nehmen. Eingebunden mit `PebsLeeren.anbinden(this.shadowRoot)` in `SaaEditor`. Neue Felder brauchen
+  bestehenden nehmen. Eingebunden mit `PebsLeeren.anbinden(this.shadowRoot)` in `SaaEditor` und seit 1.3.2 auch in `SaaKarte` – vorher hatte das Textfeld von „Claude fragen“ in der Karte kein ✕. Neue Felder brauchen
   nichts: Der Baustein kennzeichnet sie selbst (MutationObserver, Attribut `data-pebs-x`).
 - Verhalten: Steht etwas im Feld, zeigt es rechts ein ✕ – in Suchfeldern immer (`type="search"` oder „such“, „search“,
   „filter“ in Name, Klasse, Platzhalter bzw. `data-*` → `data-pebs-x="suche"`), in anderen Feldern nur mit Fokus, am
@@ -66,7 +66,7 @@
   kommen an.
 - Ohne ✕ bleiben Datum und Uhrzeit, Haken, Schieber und Dateiauswahl, schreibgeschützte Felder und Felder mit
   `data-pebs-x="aus"` – für Felder mit eigenem Knopf zum Leeren (hier keins).
-- In der Karte nicht eigens erklärt.
+- Erklärt zugeklappt unter „Kopieren, Teilen, Aufgabe, Claude fragen“ und „Einstellungen der Karte“ (seit 1.3.2; Konstante `SAA_WG_ERKL` und Liste der Einstellungen).
 
 ## Aktualisieren-Knopf und „Zuletzt aktualisiert“ (feste Regel für alle peBs-Karten, 27.12.2026)
 
