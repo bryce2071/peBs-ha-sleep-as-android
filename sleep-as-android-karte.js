@@ -18,7 +18,7 @@
  *
  * Alles wird in der Karte berechnet; die Werte verlassen Home Assistant nur, wenn du sie teilst oder Claude fragst.
  */
-const SAA_VERSION = "1.3.1";
+const SAA_VERSION = "1.3.2";
 const SAA_HERKUNFT = "peBs Sleep as Android";
 
 const SAA_MIN = 6e4;
@@ -3385,7 +3385,7 @@ function saaTabelle(a, tz, gewaehlt) {
     + `<th>Wach</th><th>Wecker</th><th>Schlummern</th><th>Qualität</th></tr></thead><tbody>${z.join("")}</tbody></table></div>`;
 }
 
-const SAA_WG_ERKL = "<b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>: Teilen schickt den Text an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Gesundheit), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Die Werte verlassen Home Assistant nur, wenn du teilst oder fragst; Claude stellt keine Diagnose. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.2): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor.";
+const SAA_WG_ERKL = "<b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>: Teilen schickt den Text an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Gesundheit), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Die Werte verlassen Home Assistant nur, wenn du teilst oder fragst; Claude stellt keine Diagnose. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.2): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor. Im Textfeld zum Fragen bzw. Antworten steht oben rechts ein <b>✕</b>, sobald etwas drinsteht und du darin schreibst (am Rechner auch beim Darüberfahren): Ein Tipp darauf leert das Feld, Strg+Z holt den Text gleich danach zurück.";
 
 function saaErklaerungen(ctx, offen) {
   const auf = (id) => (offen && offen.has(id) ? " open" : "");
@@ -3416,6 +3416,7 @@ function saaErklaerungen(ctx, offen) {
     + "<li><code>geraet</code>: Gerät der Integration – leer = das mit den neuesten Ereignissen</li>"
     + "<li><code>naechte</code>: Nächte im Verlauf, 3 bis 60 (Standard 10)</li>"
     + "<li><code>ziel_stunden</code>: Ziel-Schlafdauer in Stunden (Standard 7,5)</li>"
+    + "<li>Im Karten-Editor haben die Felder ein ✕ zum Leeren, solange du darin schreibst.</li>"
     + `</ul><p>peBs Sleep as Android ${SAA_VERSION}</p></details>`;
 }
 
@@ -3559,6 +3560,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
       PebsPosition.anbinden(this.shadowRoot);
       // Markieren und kopieren; Antippen von Diagrammteilen und Kacheln zeigt die Werte (nicht bei Nacht-Auswahl und Knöpfen)
       this._mk = new PebsMarkieren(this.shadowRoot, { titel: true, aktionen: "[data-nacht], [data-a]" });
+      PebsLeeren.anbinden(this.shadowRoot); // ✕ zum Leeren in allen Eingabe- und Suchfeldern
       PebsAktualisieren.anbinden(this.shadowRoot); // animierter Aktualisieren-Knopf
       this._offen = new Set();
       this._nacht = null;
