@@ -18,7 +18,7 @@
  *
  * Alles wird in der Karte berechnet; die Werte verlassen Home Assistant nur, wenn du sie teilst oder Claude fragst.
  */
-const SAA_VERSION = "1.3.3";
+const SAA_VERSION = "1.3.4";
 const SAA_HERKUNFT = "peBs Sleep as Android";
 
 const SAA_MIN = 6e4;
@@ -4011,7 +4011,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined")
     window.customCards.push({
       type: "sleep-as-android-karte", name: "peBs Sleep as Android",
       description: "Schlaf aus Sleep as Android: letzte Nacht mit Verlauf, Tiefschlaf, Schnarchen, Aufwachen, Wecker und Schlafqualität, dazu die letzten Nächte als Diagramme",
-      preview: false, documentationURL: "https://github.com/bryce2071/peBs-sleep-as-android-ha",
+      preview: false, documentationURL: "https://github.com/bryce2071/peBs-ha-sleep-as-android",
     });
   }
   console.info("%c PEBS SLEEP AS ANDROID %c " + SAA_VERSION, "background:#3949ab;color:#fff", "");

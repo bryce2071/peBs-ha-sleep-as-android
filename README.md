@@ -41,7 +41,7 @@ user interface. Not a medical device.*
 ## Installation
 
 1. **Einstellungen → Marketplace → Über Link hinzufügen** und
-   `https://github.com/bryce2071/peBs-sleep-as-android-ha` eintragen (Typ *Dashboard*), dann
+   `https://github.com/bryce2071/peBs-ha-sleep-as-android` eintragen (Typ *Dashboard*), dann
    **peBs Sleep as Android** herunterladen. Die Ressource trägt der Marketplace selbst ein.
 2. Browser bzw. App einmal neu laden. Danach steht die Karte als **peBs Sleep as Android** in der Kartenauswahl.
 
