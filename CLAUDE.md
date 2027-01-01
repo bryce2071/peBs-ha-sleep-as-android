@@ -31,7 +31,7 @@
 ## Gemeinsame Bausteine
 
 - „Markieren und kopieren“ (`PebsMarkieren`), „✕ zum Leeren“ (`PebsLeeren`) und „Weitergeben“ (`PebsWeitergeben`) sind in allen peBs-Karten gleich. Nicht nur hier ändern, sondern zusammen mit den anderen Karten.
-- Neue Funktionen in der zugeklappten Erklärung der Karte („So liest die Karte die Daten“, „Schlafqualität …“) beschreiben.
+- Neue Funktionen in der zugeklappten Erklärung der Karte („So liest die Karte die Daten“, „Schlafqualität …“) beschreiben – seit 1.4.0 hinter dem Fragezeichen über der Karte (`saaErklaerungen`).
 
 ## Position halten (gemeinsamer Baustein)
 
@@ -100,3 +100,15 @@ Das Repo ist öffentlich. Seit 6.12.2026 gilt (so für alle peBs-Repos festgeleg
   README stehen lassen.
 - Tests, Beispiele und Kommentare nur mit erfundenen Namen und Orten (z. B. „Musterstadt“): keine echten Namen,
   Adressen, Koordinaten, Kennzeichen, Vertrags- oder Versichertennummern, Zugangsdaten oder Messwerte.
+
+## Fragezeichen und Zahnrad (ab 1.4.0, gemeinsamer Baustein `PebsLeiste`)
+
+- Regel des Nutzers für alle peBs-Karten (30.12.2026): Erklärungen nur hinter einem Fragezeichen, Einstellungen nur hinter einem
+  Zahnrad, beide rechts über der Karte.
+- Bausteine `PebsKlappen` und `PebsLeiste` (unverändert aus peBs Familienaufgaben 1.25.0) stehen nach „✕ zum Leeren“.
+- `saaHtml` enthält die Erklärungen nicht mehr. `_plZeichnen(ctx)` nach jedem `shadowRoot.innerHTML = …`:
+  `saaErklaerungen(ctx, offen, "karte")` unter „Zu dieser Karte“, `"allgemein"` (Fragezeichen, Weitergeben, Einstellungen der
+  Karte) unter „Allgemein“. Version in der Kopfzeile (`pebsVersion`). Eigene Einstellungen hat die Karte nicht (Karten-Editor);
+  `pebsEinstellungenPlatz()` für die Schalter von „peBs Menü-Zahlen“.
+- Geprüft am 1.1.2027: `node tests/karte_test.js`, Test-Browser (echtes Chrome, Karte ohne Daten, 420 px): Zeile, beide
+  Abschnitte, Version. Nicht geprüft: Karte mit Nächten im Bild, echtes Home Assistant.

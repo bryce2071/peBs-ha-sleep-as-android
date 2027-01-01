@@ -293,7 +293,7 @@ test("Karte als HTML: ohne kaputte Werte, alle Bereiche", () => {
     const r = html(jetzt, gew);
     assert.ok(!/NaN|undefined|Infinity|\bnull\b/.test(r.html), r.html.match(/.{0,80}(NaN|undefined|Infinity|\bnull\b).{0,40}/));
     assert.ok(r.html.includes("Letzte 10 Nächte"));
-    assert.ok(r.html.includes("So liest die Karte die Daten"));
+    assert.ok(!r.html.includes("So liest die Karte die Daten")); // seit 1.4.0 hinter dem Fragezeichen über der Karte
   }
   const r = html(JETZT, "2025-03-05");
   assert.ok(r.html.includes("Nacht auf Mittwoch 5.3."));

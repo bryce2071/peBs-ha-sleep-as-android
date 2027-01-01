@@ -14,7 +14,7 @@ liefert: die letzte Nacht im Detail und die letzten Nächte als Diagramme.
   Tabelle. Ein Tipp auf einen Balken oder eine Zeile wählt die Nacht.
 - Läuft das Tracking, zeigt die Karte die Nacht **live**, dazu den nächsten Wecker.
 - Eine kurze Einschätzung in Sätzen mit **Kopieren, Teilen, Als Aufgabe und Claude fragen** wie in allen peBs-Karten.
-- Erklärungen, wie die Karte rechnet, stehen zugeklappt in der Karte selbst.
+- Erklärungen, wie die Karte rechnet, stehen hinter dem Fragezeichen rechts über der Karte.
 
 > **Keine Medizinprodukt-Software.** Die Schlafqualität ist eine eigene Schätzung der Karte. Die Karte ersetzt
 > keine ärztliche Abklärung, etwa bei häufigen Apnoe-Warnungen oder starkem Schnarchen.
